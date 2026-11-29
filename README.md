@@ -64,8 +64,8 @@ Clone Bountiful into your home folder and build it:
 
 ```bash
 cd ~
-git clone https://github.com/CablepunkPress/bountiful.git
-cd bountiful
+git clone https://github.com/CablepunkPress/Bountiful.git
+cd Bountiful
 python3 build.py
 ```
 
@@ -81,7 +81,7 @@ Use the `bountiful` command to create your agent. The example here is for an age
 bountiful create Alice
 ```
 
-Your agent's ID and home folder are derived from its name. Everything that is unique about your agent, from its editable persona to its memories, lives in its folder, `~/alice` in this example.
+Your agent's ID and home folder are derived from its name. Everything that is unique about your agent, from its editable persona to its memories, lives in its folder, `~/Alice` in this example.
 
 ## Start your agent
 

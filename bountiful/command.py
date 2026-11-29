@@ -6,8 +6,9 @@ machine, and the registered agents' ids, different on every machine.
 A registered id starts that agent, so there is no default agent, and
 starting one is always a deliberate choice.
 
-Every agent lives in the home folder, at ~/ID, and its data in the
-data folder inside it. The mechanisms this uses, creating an agent,
+Every agent lives in the home folder, in a folder named by its id with
+each word capitalized, such as ~/Alice, and its data in the data
+folder inside it. The mechanisms this uses, creating an agent,
 the registry, and sessions, belong to basic-bot.
 """
 
@@ -99,6 +100,12 @@ def _folder(agent_id: str) -> Path:
         _fail(f"'{agent_id}' does not exist.")
     folder = registry.folder(agent_id)
     if not (folder / "agent.json").is_file():
+        old = AGENTS_HOME / agent_id
+        if (old / "agent.json").is_file():
+            _fail(
+                f"Agent folders are now capitalized. Rename {_short(old)} "
+                f"to {_short(folder)}:\n    mv {_short(old)} {_short(folder)}"
+            )
         _fail(f"{_short(folder)} is missing.")
     return folder
 
@@ -159,7 +166,7 @@ def _free_id(base: str) -> str:
 
 
 def create(words: list[str]) -> None:
-    """Create a new agent from its name, in ~/ID, and register it."""
+    """Create a new agent from its name, in its folder in home, and register it."""
     name = " ".join(words).strip()
     if not name:
         sys.exit("Usage: bountiful create NAME, as in 'bountiful create Alice'")
@@ -384,7 +391,7 @@ def update() -> None:
         )
         return
 
-    if git("status", "--porcelain").stdout.strip():
+    if git("status", "--porcelain", "--untracked-files=no").stdout.strip():
         _fail(
             "This clone has local changes. Discard them first,\n"
             "then run 'bountiful update' again."
